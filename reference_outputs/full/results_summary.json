@@ -1,0 +1,178 @@
+{
+ "mode": "full",
+ "N_reported": 40,
+ "runtime_s": 293,
+ "base_seed": 20270101,
+ "safety_envelope_simulated": false,
+ "envelope3_param": false,
+ "binary_marginal_effect": {
+  "WCLS (MRT logs)": {
+   "truth": "-0.011142685003557161",
+   "mean_est": "-0.010901832270725768",
+   "bias": "0.00024085273283139252",
+   "rmse": "0.008433046921087792",
+   "coverage": "0.936",
+   "power": "0.238"
+  },
+  "naive OLS (adaptive logs)": {
+   "truth": "-0.011142685003557161",
+   "mean_est": "-0.12532512334507487",
+   "bias": "-0.1141824383415177",
+   "rmse": "0.11920067203769531",
+   "coverage": "0.002",
+   "power": "1.0"
+  },
+  "naive OLS + observed state (adaptive logs)": {
+   "truth": "-0.011142685003557161",
+   "mean_est": "-0.028598141384388733",
+   "bias": "-0.017455456380831572",
+   "rmse": "0.020985993200113406",
+   "coverage": "0.588",
+   "power": "0.746"
+  }
+ },
+ "binary_wcls_by_stratum": {
+  "stratum/effect_FMA>=30": {
+   "truth": "-0.03482635551708529",
+   "mean_est": "-0.03437022808151275",
+   "coverage": "0.946",
+   "power": "0.998"
+  },
+  "stratum/effect_FMA<30": {
+   "truth": "0.04778725726904616",
+   "mean_est": "0.04783588310155099",
+   "coverage": "0.952",
+   "power": "0.976"
+  }
+ },
+ "three_policy_marginal": {
+  "adaptive_vs_fixed": {
+   "truth": "0.004431943294787525",
+   "mean_est": "0.004487712686585558",
+   "coverage": "0.96",
+   "power": "0.402"
+  },
+  "reversed_vs_fixed": {
+   "truth": "-0.003678282556454407",
+   "mean_est": "-0.003841447268176722",
+   "coverage": "0.958",
+   "power": "0.204"
+  }
+ },
+ "distal": {
+  "arm_a_vs_arm_b": {
+   "config": "arm_a_vs_arm_b",
+   "reps": 200,
+   "n_per_arm": 40,
+   "summary": [
+    {
+     "key": "arat/end_of_intervention",
+     "truth": -0.06155,
+     "mean_est": -0.014389194617867892,
+     "emp_sd": 1.285663504714774,
+     "coverage": 0.995,
+     "rejection_rate": 0.005
+    },
+    {
+     "key": "arat/month_3",
+     "truth": -0.0486,
+     "mean_est": -0.0426391946178683,
+     "emp_sd": 1.65665672715371,
+     "coverage": 0.945,
+     "rejection_rate": 0.055
+    },
+    {
+     "key": "arat/month_6",
+     "truth": -0.04265,
+     "mean_est": -0.07163919461786826,
+     "emp_sd": 1.8649035130758378,
+     "coverage": 0.91,
+     "rejection_rate": 0.09
+    },
+    {
+     "key": "fma_ue/end_of_intervention",
+     "truth": -0.0548,
+     "mean_est": -0.020103470494398402,
+     "emp_sd": 1.003543296069256,
+     "coverage": 0.99,
+     "rejection_rate": 0.01
+    },
+    {
+     "key": "fma_ue/month_3",
+     "truth": -0.04665,
+     "mean_est": -0.038853470494400986,
+     "emp_sd": 1.3848692010714767,
+     "coverage": 0.925,
+     "rejection_rate": 0.075
+    },
+    {
+     "key": "fma_ue/month_6",
+     "truth": -0.0429,
+     "mean_est": -0.04560347049440168,
+     "emp_sd": 1.4056137730711133,
+     "coverage": 0.92,
+     "rejection_rate": 0.085
+    }
+   ],
+   "hte_fw_raw": 0.275,
+   "hte_fw_holm": 0.025
+  },
+  "legacy_mrt_vs_fixed": {
+   "config": "legacy_mrt_vs_fixed",
+   "reps": 200,
+   "n_per_arm": 40,
+   "summary": [
+    {
+     "key": "arat/end_of_intervention",
+     "truth": -0.0554,
+     "mean_est": -0.013093325643921277,
+     "emp_sd": 1.2806861247883854,
+     "coverage": 0.995,
+     "rejection_rate": 0.005
+    },
+    {
+     "key": "arat/month_3",
+     "truth": -0.0407,
+     "mean_est": -0.035718325643920655,
+     "emp_sd": 1.6618453157068476,
+     "coverage": 0.945,
+     "rejection_rate": 0.055
+    },
+    {
+     "key": "arat/month_6",
+     "truth": -0.0356,
+     "mean_est": -0.06571832564392052,
+     "emp_sd": 1.8705696528930518,
+     "coverage": 0.91,
+     "rejection_rate": 0.09
+    },
+    {
+     "key": "fma_ue/end_of_intervention",
+     "truth": -0.059,
+     "mean_est": -0.019552286840558986,
+     "emp_sd": 0.9973299289962162,
+     "coverage": 0.985,
+     "rejection_rate": 0.01
+    },
+    {
+     "key": "fma_ue/month_3",
+     "truth": -0.04805,
+     "mean_est": -0.03342728684056067,
+     "emp_sd": 1.383278581403395,
+     "coverage": 0.925,
+     "rejection_rate": 0.075
+    },
+    {
+     "key": "fma_ue/month_6",
+     "truth": -0.04035,
+     "mean_est": -0.04342728684056172,
+     "emp_sd": 1.40561534305319,
+     "coverage": 0.915,
+     "rejection_rate": 0.08
+    }
+   ],
+   "hte_fw_raw": 0.28,
+   "hte_fw_holm": 0.025
+  }
+ }
+}

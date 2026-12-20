@@ -1,0 +1,44 @@
+[
+ {
+  "estimand": "adaptive_vs_fixed/marginal/effect",
+  "n": 100.97151685850312,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.716,
+  "truth": 0.004431943294787525
+ },
+ {
+  "estimand": "adaptive_vs_fixed/stratum/effect_FMA>=30",
+  "n": 177.0688848564941,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.462,
+  "truth": 0.00396690811861992
+ },
+ {
+  "estimand": "adaptive_vs_fixed/stratum/effect_FMA<30",
+  "n": 231.7008846793203,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.382,
+  "truth": 0.005591882526847787
+ },
+ {
+  "estimand": "reversed_vs_fixed/marginal/effect",
+  "n": 241.91208352413693,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.338,
+  "truth": -0.003678282556454407
+ },
+ {
+  "estimand": "reversed_vs_fixed/stratum/effect_FMA>=30",
+  "n": 26379.469090686343,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.06,
+  "truth": -0.0004008961916536327
+ },
+ {
+  "estimand": "reversed_vs_fixed/stratum/effect_FMA<30",
+  "n": 83.22715403881656,
+  "method": "extrapolated from N = 80",
+  "power_at_max_n": 0.756,
+  "truth": -0.011853081406400678
+ }
+]

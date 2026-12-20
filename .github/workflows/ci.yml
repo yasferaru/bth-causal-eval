@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: python -m pytest
+      - name: Quick-mode reproduction
+        run: python -m causal_eval.reproduce --quick --out "$RUNNER_TEMP/quick"
+      - name: Upload quick results
+        uses: actions/upload-artifact@v4
+        with:
+          name: quick-results-py${{ matrix.python-version }}
+          path: ${{ runner.temp }}/quick/results_summary.md

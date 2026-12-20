@@ -1,0 +1,109 @@
+{
+ "sensitivity": {
+  "prevalence": 0.3,
+  "reps": 200,
+  "N": 40,
+  "truth_poi_slope_valid_poi": 0.14741810651312315,
+  "truth_poi_slope_all_measured": 0.10618276837252592,
+  "summary": [
+   {
+    "estimand": "marginal/effect",
+    "mean_all": -0.011784897928141039,
+    "mean_excl": -0.011460507369116009,
+    "changed_rate": 0.24
+   },
+   {
+    "estimand": "poi/effect_at_poi_center",
+    "mean_all": -0.017124140871476318,
+    "mean_excl": -0.020763549794117285,
+    "changed_rate": 0.19
+   },
+   {
+    "estimand": "poi/slope_per_poi",
+    "mean_all": 0.10459336379898719,
+    "mean_excl": 0.14567642994015215,
+    "changed_rate": 0.0
+   },
+   {
+    "estimand": "stratum/effect_FMA<30",
+    "mean_all": 0.04573133740112531,
+    "mean_excl": 0.047633576978468,
+    "changed_rate": 0.1
+   },
+   {
+    "estimand": "stratum/effect_FMA>=30",
+    "mean_all": -0.03486256910196373,
+    "mean_excl": -0.03529868660591483,
+    "changed_rate": 0.015
+   }
+  ]
+ },
+ "distal": {
+  "distal_config": "arm_a_vs_arm_b",
+  "reps": 200,
+  "n_per_arm": 40,
+  "truth": {
+   "arat/end_of_intervention": -0.06155,
+   "arat/end_of_intervention/stratum_<30": -0.11074235807860262,
+   "arat/end_of_intervention/stratum_>=30": -0.041821366024518386,
+   "arat/month_3": -0.0486,
+   "arat/month_6": -0.04265,
+   "fma_ue/end_of_intervention": -0.0548,
+   "fma_ue/month_3": -0.04665,
+   "fma_ue/month_6": -0.0429
+  },
+  "summary": [
+   {
+    "key": "arat/end_of_intervention",
+    "truth": -0.06155,
+    "mean_est": -0.014389194617867892,
+    "emp_sd": 1.285663504714774,
+    "coverage": 0.995,
+    "rejection_rate": 0.005
+   },
+   {
+    "key": "arat/month_3",
+    "truth": -0.0486,
+    "mean_est": -0.0426391946178683,
+    "emp_sd": 1.65665672715371,
+    "coverage": 0.945,
+    "rejection_rate": 0.055
+   },
+   {
+    "key": "arat/month_6",
+    "truth": -0.04265,
+    "mean_est": -0.07163919461786826,
+    "emp_sd": 1.8649035130758378,
+    "coverage": 0.91,
+    "rejection_rate": 0.09
+   },
+   {
+    "key": "fma_ue/end_of_intervention",
+    "truth": -0.0548,
+    "mean_est": -0.020103470494398402,
+    "emp_sd": 1.003543296069256,
+    "coverage": 0.99,
+    "rejection_rate": 0.01
+   },
+   {
+    "key": "fma_ue/month_3",
+    "truth": -0.04665,
+    "mean_est": -0.038853470494400986,
+    "emp_sd": 1.3848692010714767,
+    "coverage": 0.925,
+    "rejection_rate": 0.075
+   },
+   {
+    "key": "fma_ue/month_6",
+    "truth": -0.0429,
+    "mean_est": -0.04560347049440168,
+    "emp_sd": 1.4056137730711133,
+    "coverage": 0.92,
+    "rejection_rate": 0.085
+   }
+  ],
+  "hte_familywise_false_positive_raw": 0.275,
+  "hte_familywise_false_positive_holm": 0.025,
+  "hte_note": "8 null moderators (all except the FMA-UE stratum); any p < 0.05 = a family-wise false positive"
+ }
+}

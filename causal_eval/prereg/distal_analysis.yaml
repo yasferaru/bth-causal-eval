@@ -1,0 +1,30 @@
+# Pre-registered distal analysis (CLIN_1). Frozen: the sha256 is in distal_analysis.yaml.sha256 and
+# causal_eval/distal.py refuses to run on a modified file. Changes = a new versioned file + an amendment note.
+version: 1
+frozen_on: 2026-11-27
+primary:
+  outcome: arat
+  time_point: end_of_intervention
+  estimand: >-
+    Difference in mean ARAT at end of intervention between adaptive_mrt and fixed_control, adjusted for
+    baseline ARAT, FMA-UE stratum and days post-stroke.
+model:
+  type: random-intercept linear mixed model (REML), baseline-adjusted (ANCOVA-type)
+  formula: "y ~ time + arm + arm:time + baseline_y + fma_ue_band + days_post_stroke + (1 | participant)"
+  follow_ups: [end_of_intervention, month_3, month_6]
+  reported: arm effect at each follow-up time point with 95 % CI
+secondary_outcomes: [fma_ue]
+excluded_analyses:
+  - change scores (follow-up minus baseline) as outcomes
+  - proportional-recovery analyses
+  # Reason: mathematical coupling and regression to the mean (Hawe, Scott & Dukelow 2019, Stroke 50:204-211).
+hte:
+  outcome: arat
+  time_point: end_of_intervention
+  model: "y_eoi ~ arm * moderator + baseline_y + fma_ue_band + days_post_stroke (OLS, HC3 standard errors)"
+  moderators: [fma_ue_band_lt30, days_post_stroke, age, female, moca_score, neglect_flag, aphasia_flag,
+               autonomic_flag, dominant_side_affected]
+  multiplicity: Holm correction across the 9 interaction tests (family-wise alpha 0.05). All HTE results are
+    exploratory and the trial is not powered for them; raw and adjusted p-values are both reported.
+  missing_moderator: complete-case per moderator (n reported)
+alpha: 0.05

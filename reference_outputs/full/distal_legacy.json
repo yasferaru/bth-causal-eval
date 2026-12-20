@@ -1,0 +1,68 @@
+{
+ "distal_config": "legacy_mrt_vs_fixed",
+ "reps": 200,
+ "n_per_arm": 40,
+ "truth": {
+  "arat/end_of_intervention": -0.0554,
+  "arat/end_of_intervention/stratum_<30": -0.06253275109170306,
+  "arat/end_of_intervention/stratum_>=30": -0.05253940455341506,
+  "arat/month_3": -0.0407,
+  "arat/month_6": -0.0356,
+  "fma_ue/end_of_intervention": -0.059,
+  "fma_ue/month_3": -0.04805,
+  "fma_ue/month_6": -0.04035
+ },
+ "summary": [
+  {
+   "key": "arat/end_of_intervention",
+   "truth": -0.0554,
+   "mean_est": -0.013093325643921277,
+   "emp_sd": 1.2806861247883854,
+   "coverage": 0.995,
+   "rejection_rate": 0.005
+  },
+  {
+   "key": "arat/month_3",
+   "truth": -0.0407,
+   "mean_est": -0.035718325643920655,
+   "emp_sd": 1.6618453157068476,
+   "coverage": 0.945,
+   "rejection_rate": 0.055
+  },
+  {
+   "key": "arat/month_6",
+   "truth": -0.0356,
+   "mean_est": -0.06571832564392052,
+   "emp_sd": 1.8705696528930518,
+   "coverage": 0.91,
+   "rejection_rate": 0.09
+  },
+  {
+   "key": "fma_ue/end_of_intervention",
+   "truth": -0.059,
+   "mean_est": -0.019552286840558986,
+   "emp_sd": 0.9973299289962162,
+   "coverage": 0.985,
+   "rejection_rate": 0.01
+  },
+  {
+   "key": "fma_ue/month_3",
+   "truth": -0.04805,
+   "mean_est": -0.03342728684056067,
+   "emp_sd": 1.383278581403395,
+   "coverage": 0.925,
+   "rejection_rate": 0.075
+  },
+  {
+   "key": "fma_ue/month_6",
+   "truth": -0.04035,
+   "mean_est": -0.04342728684056172,
+   "emp_sd": 1.40561534305319,
+   "coverage": 0.915,
+   "rejection_rate": 0.08
+  }
+ ],
+ "hte_familywise_false_positive_raw": 0.28,
+ "hte_familywise_false_positive_holm": 0.025,
+ "hte_note": "8 null moderators (all except the FMA-UE stratum); any p < 0.05 = a family-wise false positive"
+}

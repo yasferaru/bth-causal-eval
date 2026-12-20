@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bth-causal-eval"
+version = "1.0.0"
+description = "Illustrative simulation for causal and longitudinal evaluation of an adaptive rehabilitation-exosuit policy (micro-randomized design)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yasmyna Feraru" }]
+requires-python = ">=3.10"
+# Only what causal_eval imports. numpy>=2: the regime-fingerprint test hashes raw floats (verified on 2.2 and 2.4).
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.13",
+  "pandas>=2.2.2",
+  "matplotlib>=3.8",
+  "pyarrow>=16",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[project.urls]
+Repository = "https://github.com/yasferaru/bth-causal-eval"
+
+[tool.setuptools]
+packages = ["causal_eval"]
+
+[tool.setuptools.package-data]
+causal_eval = ["schema/*.json", "prereg/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "NPY", "RUF"]
+ignore = [
+  "E501",                         # line length is advisory (numeric tables)
+  "E741",                         # single-letter names (L, R, G) follow the paper's notation
+  "RUF001", "RUF002", "RUF003",   # typographic characters in docstrings
+  "B008",                         # frozen-dataclass defaults such as ModelParams() are deliberate
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]

@@ -1,0 +1,363 @@
+{
+ "format": "causal-eval-export",
+ "schema_version": "1.0.0",
+ "description": "Reduced, de-identified export format used by causal_eval: the tables and columns the simulation writes and the analysis reads. Simulated trials are written in this format and read back through the same code a real export would take.",
+ "deidentification": [
+  "participant and session IDs are keyed-HMAC pseudonyms; the key is never written",
+  "no names, dates of birth, contact data or exact demographics; age is a 5-year band",
+  "absolute timestamps are replaced by days since the participant's first record",
+  "assessor IDs are pseudonyms"
+ ],
+ "tables": {
+  "decision_points": {
+   "file": "decision_points.parquet",
+   "columns": [
+    {
+     "name": "participant_pseudonym",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Pseudonymous participant ID: 'P_' + first 16 hex of HMAC-SHA256(key, 'participant:' + participant_id).",
+     "deidentification": "pseudonymised; the key is never exported"
+    },
+    {
+     "name": "session_pseudonym",
+     "dtype": "string",
+     "nullable": true,
+     "description": "Pseudonymous session ID: 'S_' + first 16 hex of HMAC-SHA256(key, 'session:' + session_id). Real session IDs contain the session date and time.",
+     "deidentification": "pseudonymised (real IDs embed a timestamp)"
+    },
+    {
+     "name": "participant_session_index",
+     "dtype": "Int64",
+     "nullable": true,
+     "description": "1 = the participant's first trial session."
+    },
+    {
+     "name": "decision_id",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Random UUID of the decision (not derived from any identifier)."
+    },
+    {
+     "name": "day",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Days since the participant's first exported record (from created_at_utc). Absolute dates are never exported.",
+     "deidentification": "relative time only"
+    },
+    {
+     "name": "block_index",
+     "dtype": "Int64",
+     "nullable": false,
+     "description": "Block within the session (0-based; 30 s blocks)."
+    },
+    {
+     "name": "block_type",
+     "dtype": "string",
+     "nullable": true,
+     "description": "standard | probe (frozen-controller probe, never randomised)."
+    },
+    {
+     "name": "is_decision_point",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Block lies in a decision phase."
+    },
+    {
+     "name": "available",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Decision point AND baseline ready AND signal quality ok."
+    },
+    {
+     "name": "randomized",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "The policy was drawn at random (the MRT availability indicator used in analysis)."
+    },
+    {
+     "name": "outer_arm",
+     "dtype": "string",
+     "nullable": true,
+     "description": "adaptive_mrt | fixed_control."
+    },
+    {
+     "name": "stratum_fma_ue_band",
+     "dtype": "string",
+     "nullable": true,
+     "description": "FMA-UE stratum: '<30' | '>=30'."
+    },
+    {
+     "name": "poi",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "POI at the decision tick (pre-decision moderator)."
+    },
+    {
+     "name": "p_effective_json",
+     "dtype": "string",
+     "nullable": true,
+     "description": "JSON {action: probability} actually used for the draw (after envelope + renormalisation)."
+    },
+    {
+     "name": "chosen_policy",
+     "dtype": "string",
+     "nullable": true,
+     "description": "adaptive | fixed | reversed | probe (sim exports: high_assistance | standard)."
+    },
+    {
+     "name": "p_chosen",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Probability of the chosen action (1 for non-randomised rows). Derived from p_effective_json."
+    },
+    {
+     "name": "policy_version",
+     "dtype": "string",
+     "nullable": false,
+     "description": "AssistancePolicy version (e.g. assistance-policy/1.0.0)."
+    },
+    {
+     "name": "algorithm_version",
+     "dtype": "string",
+     "nullable": true,
+     "description": "Trial algorithm version string from the trial config."
+    },
+    {
+     "name": "prev_outcome",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "prox_voluntary_work_ratio of the participant's previous block (ordered by session index, block). Null for the first block or when missing. Derived at export."
+    },
+    {
+     "name": "prox_voluntary_work_ratio",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Voluntary-effort index of the block, in [0, 1]. In this repository it is the simulated proximal outcome."
+    },
+    {
+     "name": "prox_kinematics_source",
+     "dtype": "string",
+     "nullable": true,
+     "description": "'simulated' for every block produced by this repository. Simulated blocks are NOT patient data."
+    },
+    {
+     "name": "proximal_outcomes_version",
+     "dtype": "string",
+     "nullable": true,
+     "description": "Version of the proximal-outcome definitions (e.g. proximal/1.0.0)."
+    }
+   ]
+  },
+  "baseline_moderators": {
+   "file": "baseline_moderators.parquet",
+   "columns": [
+    {
+     "name": "participant_pseudonym",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Pseudonymous participant ID: 'P_' + first 16 hex of HMAC-SHA256(key, 'participant:' + participant_id).",
+     "deidentification": "pseudonymised; the key is never exported"
+    },
+    {
+     "name": "fma_ue_score",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Baseline FMA-UE motor score 0-66."
+    },
+    {
+     "name": "fma_ue_band",
+     "dtype": "string",
+     "nullable": true,
+     "description": "'<30' | '>=30'."
+    },
+    {
+     "name": "days_post_stroke",
+     "dtype": "Int64",
+     "nullable": true,
+     "description": "Days from stroke to enrolment (a duration, not a date)."
+    },
+    {
+     "name": "age_band",
+     "dtype": "string",
+     "nullable": true,
+     "description": "5-year age band, e.g. '55-59'.",
+     "deidentification": "coarsened"
+    },
+    {
+     "name": "age_years",
+     "dtype": "Int64",
+     "nullable": true,
+     "description": "Exact age. EXCLUDED unless --include-exact-age.",
+     "deidentification": "quasi-identifier: excluded by default",
+     "only_with_flag": "include_exact_age"
+    },
+    {
+     "name": "sex",
+     "dtype": "string",
+     "nullable": true,
+     "description": "female | male | other | undisclosed."
+    },
+    {
+     "name": "moca_score",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "MoCA 0-30."
+    },
+    {
+     "name": "moca_adapted",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "MoCA administered with aphasia / motor adaptations (score not directly comparable)."
+    },
+    {
+     "name": "star_cancellation_score",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Star cancellation 0-54."
+    },
+    {
+     "name": "neglect_flag",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Neglect on screening."
+    },
+    {
+     "name": "aphasia_flag",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Aphasia present."
+    },
+    {
+     "name": "beta_blocker",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Taking beta-blockers (POI validity)."
+    },
+    {
+     "name": "autonomic_dysfunction",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Autonomic dysfunction (POI validity)."
+    },
+    {
+     "name": "handedness",
+     "dtype": "string",
+     "nullable": true,
+     "description": "left | right | ambidextrous."
+    },
+    {
+     "name": "affected_side",
+     "dtype": "string",
+     "nullable": true,
+     "description": "left | right."
+    },
+    {
+     "name": "dominant_side_affected",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Derived: handedness == affected_side."
+    },
+    {
+     "name": "consent_format",
+     "dtype": "string",
+     "nullable": true,
+     "description": "standard | aphasia_friendly | supported_decision | proxy."
+    },
+    {
+     "name": "communication_support",
+     "dtype": "boolean",
+     "nullable": true,
+     "description": "Communication support used for consent / assessments."
+    }
+   ]
+  },
+  "clinical_assessments": {
+   "file": "clinical_assessments.parquet",
+   "columns": [
+    {
+     "name": "participant_pseudonym",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Pseudonymous participant ID: 'P_' + first 16 hex of HMAC-SHA256(key, 'participant:' + participant_id).",
+     "deidentification": "pseudonymised; the key is never exported"
+    },
+    {
+     "name": "assessment_id",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Random UUID of the assessment."
+    },
+    {
+     "name": "time_point",
+     "dtype": "string",
+     "nullable": false,
+     "description": "baseline | end_of_intervention | month_3 | month_6."
+    },
+    {
+     "name": "instrument",
+     "dtype": "string",
+     "nullable": false,
+     "description": "arat | fma_ue | box_and_block | wmft | modified_ashworth | shoulder_pain (config/clinical)."
+    },
+    {
+     "name": "instrument_version",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Version of the item definitions."
+    },
+    {
+     "name": "day",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Days since the participant's first exported record (from assessed_on)."
+    },
+    {
+     "name": "assessor_pseudonym",
+     "dtype": "string",
+     "nullable": false,
+     "description": "Pseudonymous assessor ID: 'A_' + 16 hex of HMAC-SHA256(key, 'assessor:' + assessor_id).",
+     "deidentification": "pseudonymised"
+    },
+    {
+     "name": "assessor_blinded",
+     "dtype": "boolean",
+     "nullable": false,
+     "description": "Assessor blinded to the outer arm."
+    },
+    {
+     "name": "assisted",
+     "dtype": "boolean",
+     "nullable": false,
+     "description": "Always false: clinical outcomes are measured without the suit."
+    },
+    {
+     "name": "total_score",
+     "dtype": "float64",
+     "nullable": true,
+     "description": "Instrument total (ARAT 0-57, FMA-UE 0-66, BBT affected-hand count, WMFT FAS total, shoulder pain 0-10; null for Modified Ashworth and incomplete assessments)."
+    },
+    {
+     "name": "complete",
+     "dtype": "boolean",
+     "nullable": false,
+     "description": "All items scored."
+    },
+    {
+     "name": "superseded",
+     "dtype": "boolean",
+     "nullable": false,
+     "description": "A later record corrects this one (analyses use non-superseded rows)."
+    },
+    {
+     "name": "notes",
+     "dtype": "string",
+     "nullable": true,
+     "description": "Assessor free text. EXCLUDED unless --include-free-text.",
+     "deidentification": "free text: excluded by default",
+     "only_with_flag": "include_free_text"
+    }
+   ]
+  }
+ }
+}

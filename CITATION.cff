@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "bth-causal-eval: illustrative simulation for evaluating an adaptive rehabilitation-exosuit policy"
+version: 1.0.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/yasferaru/bth-causal-eval"
+authors:
+  - family-names: Feraru
+    given-names: Yasmyna
+    affiliation: "University of Bologna; Tetelestai"
+preferred-citation:
+  type: conference-paper
+  title: "Evaluate the Policy, Not Just the Device: A Micro-Randomized Design for Causal and Longitudinal Evaluation of Physiologically Adaptive Rehabilitation Exosuits"
+  authors:
+    - family-names: Feraru
+      given-names: Yasmyna
+  collection-title: "CALE-AI 2027 workshop"
+  year: 2027

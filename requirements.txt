@@ -1,0 +1,7 @@
+# Versions this repository was tested with (Python 3.10 and 3.12). Minimal: only what causal_eval imports.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+pyarrow==25.0.1
+PyYAML==6.0.5
