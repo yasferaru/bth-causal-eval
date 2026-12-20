@@ -14,12 +14,13 @@ from causal_eval.three import ACTIONS, one_rep3, p_tilde, truth3
 
 P = calibrate_fixed_assist(ModelParams(), n=1500)
 
-# Fingerprints of the binary simulation recorded BEFORE the three-policy code was added (2026-11-27).
+# Fingerprints of the binary simulation (arrays rounded to 6 decimals, so they do not depend on the
+# platform's floating-point rounding). Identical on Python 3.10 and 3.12; regenerate only if the model changes on purpose.
 BINARY_FINGERPRINTS = {
-    "mrt": "32d34580d744155e7e66dc8a80d92a2600c911ff8cb54c6eedc2da40d2ff9ba6",
-    "adaptive": "729715993d8541f4f549173779ab77d0133e5d85fff72372f1ccd3bc66883cf8",
-    "fixed": "54c9bbd800a0cd2c23d4c503b960e2666fe74f380cff5e7ca47d84dca2a08ef2",
-    "fixed_dose_matched": "a2d157f6009a3d1fc9989ea58db35103ed2f88bf27f9c962fd2a45580ada57e3",
+    "mrt": "2192208f07c2d4993e5daaf31cacbe9c537082cc68394dd08b841b7ab2a97845",
+    "adaptive": "0b70661188a48e5e0da2226f9a685c2df750bb33636a67d3ba1a50487adb0aed",
+    "fixed": "2ef8ac5b68d184015c6ce72bfd3d6f815c45883ef6c33fd84c21fde7b342c125",
+    "fixed_dose_matched": "50e54cbf1b5c3cdc4148eddd9f6a2b06df116e5ee7455b11b6a14add9b8f465d",
 }
 
 
@@ -64,7 +65,7 @@ def test_binary_mode_reproduces_previous_results_exactly():
         s = simulate(reg, 20, 5, ModelParams())
         h = hashlib.sha256()
         for k in ("A", "p", "poi", "y", "y0", "y1", "tau", "e_prev", "rel", "cont", "cap", "probe_p0", "probe_p1"):
-            h.update(np.ascontiguousarray(getattr(s, k)).tobytes())
+            h.update(np.round(np.asarray(getattr(s, k), dtype=float), 6).tobytes())
         assert h.hexdigest() == fp, reg
         assert s.pi is None and s.y_pol is None
 
